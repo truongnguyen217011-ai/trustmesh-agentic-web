@@ -1,0 +1,1 @@
+﻿Files under runtime/ and bridge/action-bridge.html incorporate the Cognizant AI Lab nsDeploy reference browser runtime under Apache License 2.0 (see runtime/LICENSE.txt).
