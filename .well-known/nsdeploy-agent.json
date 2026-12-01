@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "trustmesh_ops",
+  "front_man": "trustmesh_coordinator",
+  "available": false,
+  "reason": "Static GitHub Pages bundle ($0 server); browser-native runtime executes locally without an application host."
+}

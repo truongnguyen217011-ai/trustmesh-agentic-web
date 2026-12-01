@@ -1,0 +1,79 @@
+{
+  "brand": "TrustMesh Web Compliance Peer",
+  "networks": [
+    {
+      "name": "web_compliance_peer",
+      "front_man": "compliance_auditor",
+      "hocon": "./web_compliance_peer.network.json",
+      "description": "Independent Open Agentic Peer Site that audits HTML documents for SEO, WCAG 2.1 accessibility, OpenGraph metadata, and client-side security hygiene — executing 100% locally inside the caller's browser.",
+      "tags": [
+        "open-agentic-web",
+        "peer-site",
+        "wcag-2.1",
+        "seo-audit",
+        "web-security"
+      ],
+      "sample_queries": [
+        "Audit the provided HTML snippet for SEO, WCAG 2.1 accessibility, OpenGraph, and security compliance.",
+        "What compliance categories and checks does this peer auditor support?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Leaf peer site: never initiates outbound peer calls. Runs inside the caller's browser runtime using the caller's active LLM router and never receives the visitor's API key."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "web_compliance_peer",
+    "front_man": "compliance_auditor",
+    "available": false,
+    "reason": "Static peer bundle; browser-native execution with action bridge."
+  },
+  "theme": {
+    "primary": "#10b981"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "web_compliance_peer",
+        "front_man": "compliance_auditor",
+        "aliases": [
+          "web_compliance_peer",
+          "compliance_auditor",
+          "peer_auditor"
+        ],
+        "url": "web_compliance_peer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "audit_html_compliance",
+      "get_peer_auditor_info"
+    ]
+  }
+}

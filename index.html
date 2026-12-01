@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TrustMesh Ops Desk: a 100% browser-native Open Agentic Website (MVP Profile 0.3) featuring local financial reconciliation, a 12-check Agentic Web Spec Inspector, and live consent-gated peer delegation.">
+    <meta property="og:title" content="TrustMesh — Open Agentic Operations & Spec Inspector Web">
+    <meta property="og:description" content="Static-hosted multi-agent website ecosystem with zero server uploads, real Orders vs Payouts reconciliation, MVP Profile 0.3 conformance auditing, and live peer delegation.">
+    <meta property="og:type" content="website">
+    <title>TrustMesh · Open Agentic Operations &amp; Spec Inspector Web</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./">
+          <img src="./favicon.svg" alt="TrustMesh logo">
+          <span>TrustMesh <span class="brand-accent">Ops Desk</span></span>
+        </a>
+        <nav class="topbar-nav" aria-label="Primary navigation">
+          <a href="#workbench">Workbench</a>
+          <a href="./peer-auditor/">Live Peer Site</a>
+          <a href="./agent-manifest.json">agent-manifest.json</a>
+          <a href="./trustmesh_ops.network.json">network.json</a>
+          <a href="./links.json">links.json</a>
+          <span class="pill-live"><span class="pill-dot" aria-hidden="true"></span>MVP Profile 0.3 · State <span id="metric-version">v1</span></span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">Open Agentic Web Challenge · Cognizant MVP Profile 0.3</p>
+            <h1 id="hero-title">Browser-Native Multi-Agent Operations &amp; Spec Inspector</h1>
+            <p class="hero-sub">
+              A complete static-hosted Open Agentic Website Ecosystem ($0 server, zero file uploads): reconcile e-commerce
+              Orders vs Payouts locally, audit any public Agentic Site across 12 MVP Profile 0.3 checks, delegate HTML
+              compliance checks across a consent-gated peer boundary, and export SHA-256 signed audit packets.
+            </p>
+            <div class="hero-badges">
+              <span class="spec-pill spec-pill-indigo">4-Agent Neuro SAN Graph (trustmesh_ops)</span>
+              <span class="spec-pill spec-pill-emerald">Live Peer Linked: ./peer-auditor/</span>
+              <span class="spec-pill">BYOK: Mozilla Otari · OpenAI · Gemini · OpenRouter</span>
+              <span class="spec-pill">sly_data: Deny-by-Default</span>
+              <span class="spec-pill">Zero Server Uploads</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="guided-ribbon" aria-label="Instant Zero-Key Guided Demos">
+          <div class="guided-label">
+            <strong>Instant Zero-Key Mode (No API Key Required)</strong>
+            <span>Run every real workflow in 1 click, or plug in a BYOK key in the official nsDeploy chat on the right.</span>
+          </div>
+          <div class="guided-grid">
+            <button type="button" id="demo-btn-reconcile" class="demo-card-btn">
+              <span class="step-num">1-Click Demo 1</span>
+              <strong>Financial Reconciliation</strong>
+              <span>Load dirty Q4 Orders vs Payouts &amp; flag missing payouts + mismatches.</span>
+            </button>
+            <button type="button" id="demo-btn-conformance" class="demo-card-btn">
+              <span class="step-num">1-Click Demo 2</span>
+              <strong>Self + Peer Spec Audit</strong>
+              <span>Run 12 live MVP Profile 0.3 checks on main site &amp; peer (100/100).</span>
+            </button>
+            <button type="button" id="demo-btn-peer" class="demo-card-btn">
+              <span class="step-num">1-Click Demo 3</span>
+              <strong>Peer Delegation &amp; Consent</strong>
+              <span>Experience closed peer_policy gate &amp; live web_compliance_peer audit.</span>
+            </button>
+            <button type="button" id="demo-btn-export" class="demo-card-btn">
+              <span class="step-num">1-Click Demo 4</span>
+              <strong>Signed Audit Export</strong>
+              <span>Trigger the irreversible action confirmation modal &amp; SHA-256 bundle.</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div id="workbench" class="workspace-grid">
+        <div>
+          <section class="panel" aria-label="Interactive Operations Workbench">
+            <div class="tab-bar" role="tablist" aria-label="Workbench modules">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab-btn="reconciliation">
+                1. Financial Reconciliation
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="inspector">
+                2. MVP 0.3 Spec Inspector
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="peer">
+                3. Peer Delegation &amp; Trust Boundary
+              </button>
+            </div>
+
+            <!-- TAB 1: Financial Reconciliation -->
+            <div data-tab-panel="reconciliation">
+              <div class="section-head">
+                <div>
+                  <h2>100% Local Orders vs Payouts Reconciliation</h2>
+                  <p id="recon-dataset-label" class="muted">Loading dataset…</p>
+                </div>
+                <div class="btn-row">
+                  <button type="button" id="btn-load-q4" class="btn btn-secondary">Load Q4 E-Commerce (Dirty)</button>
+                  <button type="button" id="btn-load-saas" class="btn btn-secondary">Load SaaS Edge Case</button>
+                  <button type="button" id="btn-run-recon" class="btn btn-primary">Run Reconciliation</button>
+                </div>
+              </div>
+
+              <div id="recon-kpis" class="kpi-grid"></div>
+              <div id="recon-results"></div>
+
+              <details class="upload-box">
+                <summary>Upload Your Own Orders &amp; Payouts CSV/JSON (100% Browser-Local · Never Leaves Device)</summary>
+                <p class="muted">Expected Orders columns: <code>orderId, customer, channel, expectedNet</code>. Payouts columns: <code>payoutId, orderId, channel, payoutAmount</code>.</p>
+                <div class="upload-grid">
+                  <div>
+                    <label for="orders-file-input" class="field-label">Orders File (.csv or .json)</label>
+                    <input id="orders-file-input" type="file" accept=".csv,.json">
+                  </div>
+                  <div>
+                    <label for="payouts-file-input" class="field-label">Payouts File (.csv or .json)</label>
+                    <input id="payouts-file-input" type="file" accept=".csv,.json">
+                  </div>
+                </div>
+                <button type="button" id="btn-load-custom-files" class="btn btn-emerald">Reconcile Local Files</button>
+                <p id="upload-error" class="error-text" role="alert"></p>
+              </details>
+            </div>
+
+            <!-- TAB 2: MVP Profile 0.3 Spec Inspector -->
+            <div data-tab-panel="inspector" hidden>
+              <div class="section-head">
+                <div>
+                  <h2>Open Agentic Web Conformance Inspector (12 Checks)</h2>
+                  <p class="muted">Audit any public Agentic Website URL or paste raw JSON against Cognizant MVP Profile 0.3.</p>
+                </div>
+                <div class="btn-row">
+                  <button type="button" id="btn-inspect-self" class="btn btn-secondary">Inspect This Site</button>
+                  <button type="button" id="btn-inspect-peer" class="btn btn-secondary">Inspect Peer Site</button>
+                </div>
+              </div>
+
+              <label for="inspect-url-input" class="field-label">Public Open Agentic Website URL</label>
+              <div class="input-row">
+                <input id="inspect-url-input" type="url" placeholder="https://example.github.io/your-agentic-site/">
+                <button type="button" id="btn-inspect-url" class="btn btn-primary">Inspect Live URL</button>
+              </div>
+
+              <details class="upload-box">
+                <summary>Or Validate Pasted Raw JSON (agent-manifest.json or Neuro SAN network.json)</summary>
+                <label for="inspect-json-input" class="field-label">Paste JSON Document</label>
+                <textarea id="inspect-json-input" rows="5" placeholder='{"brand": "My Site", "networks": [...]}'></textarea>
+                <div class="btn-row" style="margin-top:8px;">
+                  <button type="button" id="btn-inspect-json" class="btn btn-secondary">Validate Raw JSON</button>
+                </div>
+              </details>
+              <p id="inspect-error" class="error-text" role="alert"></p>
+
+              <div id="spec-inspector-output">
+                <div class="empty-callout">Click <strong>Inspect This Site</strong>, <strong>Inspect Peer Site</strong>, or <strong>1-Click Demo 2</strong> to run all 12 MVP Profile 0.3 conformance checks live.</div>
+              </div>
+
+              <div class="cli-callout">
+                <strong>Reusable Community Module &amp; CLI</strong> — Any Open Agentic Web team can import <code>./validator/agentic-spec-validator.js</code> or run our zero-dependency CLI in CI:
+                <pre>node validator/cli.mjs .
+node validator/cli.mjs ./peer-auditor
+node validator/cli.mjs https://truongnguyen217011-ai.github.io/trustmesh-agentic-web/</pre>
+              </div>
+            </div>
+
+            <!-- TAB 3: Peer Delegation & Trust Boundary -->
+            <div data-tab-panel="peer" hidden>
+              <div class="section-head">
+                <div>
+                  <h2>Cross-Site Peer Delegation &amp; Trust Boundary</h2>
+                  <p class="muted">Live composition with independent peer <a href="./peer-auditor/" style="color:#6ee7b7;">./peer-auditor/</a> via <code>nsdeploy-link/v1</code>.</p>
+                </div>
+                <div class="btn-row">
+                  <button type="button" id="btn-peer-audit-sample" class="btn btn-emerald">Delegate Broken Sample Audit</button>
+                  <button type="button" id="btn-peer-audit-self" class="btn btn-secondary">Delegate Self HTML Audit (100/100)</button>
+                </div>
+              </div>
+
+              <div class="topology-card">
+                <div class="topo-node">
+                  <strong>Caller Site: TrustMesh Ops Desk</strong>
+                  <div>Network: <code>trustmesh_ops</code></div>
+                  <div>Agent: <code>peer_delegation_specialist</code></div>
+                  <div>Active Router: Caller BYOK / Otari</div>
+                </div>
+                <div class="topo-bridge">
+                  peer_policy: closed<br>
+                  ↓ User Consent Gate ↓<br>
+                  sly_data: [] (0 leaked)
+                </div>
+                <div class="topo-node topo-peer">
+                  <strong>Peer Site: Web Compliance Peer</strong>
+                  <div>Network: <code>web_compliance_peer</code></div>
+                  <div>Bridge: <code>./peer-auditor/bridge/action-bridge.html</code></div>
+                  <div>Action: <code>audit_html_compliance</code></div>
+                </div>
+              </div>
+
+              <div id="peer-audit-output">
+                <div class="empty-callout">Click <strong>Delegate Broken Sample Audit</strong> or <strong>Delegate Self HTML Audit</strong> to walk through the closed <code>peer_policy</code> consent gate and execute the peer auditor locally inside your browser.</div>
+              </div>
+            </div>
+
+            <!-- Irreversible Audit Packet Export Controls -->
+            <div class="export-bar" aria-label="Signed audit packet export controls">
+              <div style="flex:1;min-width:180px;">
+                <label for="export-auditor-name" class="field-label">Auditor Sign-Off Name</label>
+                <input id="export-auditor-name" type="text" value="Competition Judge" maxlength="80">
+              </div>
+              <div>
+                <label for="export-format" class="field-label">Bundle Format</label>
+                <select id="export-format">
+                  <option value="both">JSON + Markdown (.json &amp; .md)</option>
+                  <option value="json">Signed JSON Only (.json)</option>
+                  <option value="markdown">Markdown Report Only (.md)</option>
+                </select>
+              </div>
+              <button type="button" id="btn-export-packet" class="btn btn-primary">Export Signed Audit Packet</button>
+            </div>
+            <div id="export-receipt-banner" class="export-receipt" role="status" hidden></div>
+          </section>
+
+          <section class="trace-panel" aria-labelledby="trace-heading">
+            <h2 id="trace-heading">Observable Execution &amp; Trust Boundary Telemetry</h2>
+            <ul id="trust-trace-log" class="trace-list"></ul>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: Official Cognizant nsDeploy Browser Runtime -->
+        <aside class="panel runtime-panel" aria-labelledby="assistant-heading">
+          <div class="section-head" style="margin-bottom:6px;">
+            <div>
+              <h2 id="assistant-heading">Live Multi-Agent Runtime (nsDeploy)</h2>
+              <p class="muted" style="margin:2px 0 0;">Runs <code>trustmesh_ops.network.json</code> directly in your browser.</p>
+            </div>
+          </div>
+
+          <p id="assistant-status" class="status-banner" role="status">Booting official Cognizant nsDeploy runtime…</p>
+
+          <div class="quick-prompts" aria-label="Sample agent prompts">
+            <button type="button" class="chip-btn" data-quick-prompt="Load the demo financial case and run reconciliation to find missing payouts and amount mismatches.">Reconcile Q4 Batch</button>
+            <button type="button" class="chip-btn" data-quick-prompt="Inspect this website's MVP Profile 0.3 conformance score.">Inspect Self Spec</button>
+            <button type="button" class="chip-btn" data-quick-prompt="Ask the web compliance peer to audit the sample HTML for WCAG 2.1 and security issues.">Call Peer Auditor</button>
+            <button type="button" class="chip-btn" data-quick-prompt="Export a signed audit packet in both JSON and Markdown signed by Alex Chen.">Export Signed Packet</button>
+          </div>
+
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings">
+                <summary>AI Model &amp; BYOK Settings (Otari / OpenAI / Gemini / OpenRouter)</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      TrustMesh Ops Desk · Built for the Open Agentic Web Challenge (Cognizant AI Lab · MIT NANDA · Mozilla Otari · AWS) ·
+      <a href="./peer-auditor/">Web Compliance Peer</a> ·
+      <a href="./agent-manifest.json">Manifest</a> ·
+      <a href="./.well-known/agent-manifest.json">.well-known</a> ·
+      <a href="./trustmesh_ops.network.json">Network JSON</a>
+    </footer>
+  </body>
+</html>

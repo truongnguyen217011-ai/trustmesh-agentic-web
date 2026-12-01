@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "web_compliance_peer",
+      "front_man": "compliance_auditor",
+      "aliases": [
+        "web_compliance_peer",
+        "compliance_auditor",
+        "peer_auditor"
+      ],
+      "url": "web_compliance_peer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "trustmesh_ops": {
+      "web_compliance_peer": "https://truongnguyen217011-ai.github.io/trustmesh-agentic-web/peer-auditor/web_compliance_peer"
+    }
+  }
+}

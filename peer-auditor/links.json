@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "web_compliance_peer": {}
+  }
+}

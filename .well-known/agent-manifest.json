@@ -1,0 +1,94 @@
+{
+  "brand": "TrustMesh Ops Desk",
+  "networks": [
+    {
+      "name": "trustmesh_ops",
+      "front_man": "trustmesh_coordinator",
+      "hocon": "./trustmesh_ops.network.json",
+      "description": "Browser-native financial orders-vs-payouts reconciliation, MVP Profile 0.3 Agentic Web spec conformance auditing, and consent-gated peer compliance delegation — 100% local in your browser with zero server uploads.",
+      "tags": [
+        "open-agentic-web",
+        "mvp-profile-0.3",
+        "financial-reconciliation",
+        "spec-inspector",
+        "peer-delegation"
+      ],
+      "sample_queries": [
+        "Load the demo e-commerce Orders vs Payouts dataset and run a full financial reconciliation.",
+        "Inspect this website's MVP Profile 0.3 conformance score and list any fixes.",
+        "Ask the TrustMesh Web Compliance Peer to audit our HTML for SEO, WCAG 2.1, OpenGraph, and security headers.",
+        "Export a signed audit packet of our current reconciliation and conformance report."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://truongnguyen217011-ai.github.io",
+    "http://127.0.0.1:8080",
+    "http://localhost:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Closed allowlist: contacts only approved peer origins after explicit visitor consent. BYOK credentials never leave the caller's selected LLM router; private context (sly_data) is deny-by-default."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "trustmesh_ops",
+    "front_man": "trustmesh_coordinator",
+    "available": false,
+    "reason": "Static GitHub Pages bundle ($0 server); browser-native runtime executes locally without an application host."
+  },
+  "theme": {
+    "primary": "#6366f1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "trustmesh_ops",
+        "front_man": "trustmesh_coordinator",
+        "aliases": [
+          "trustmesh_ops",
+          "trustmesh_coordinator",
+          "trustmesh"
+        ],
+        "url": "trustmesh_ops"
+      }
+    ],
+    "imports": [
+      {
+        "network": "trustmesh_ops",
+        "reference": "web_compliance_peer",
+        "description": "Independent Open Agentic Peer Site performing SEO, WCAG 2.1, OpenGraph, and Security HTML compliance audits."
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_state",
+      "load_demo_financial_case",
+      "run_financial_reconciliation",
+      "inspect_agentic_website",
+      "export_signed_audit_packet"
+    ]
+  }
+}

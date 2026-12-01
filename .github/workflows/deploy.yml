@@ -1,0 +1,42 @@
+name: Deploy TrustMesh Open Agentic Web to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  verify-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run conformance & security test suite
+        run: |
+          node --test tests/conformance.test.mjs
+          node validator/cli.mjs .
+          node validator/cli.mjs ./peer-auditor
+      - name: Package static Open Agentic Website (preserving .well-known & .nojekyll)
+        run: |
+          mkdir -p _site
+          cp -R .nojekyll index.html styles.css site.js app.js site-actions.js agent-manifest.json trustmesh_ops.network.json links.json favicon.svg og-cover.png architecture-diagram.png .well-known runtime bridge peer-auditor validator _site/
+          ls -la _site/.well-known _site/peer-auditor/.well-known
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+      - id: deployment
+        uses: actions/deploy-pages@v4

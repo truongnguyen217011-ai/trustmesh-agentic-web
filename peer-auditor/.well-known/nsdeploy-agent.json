@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "web_compliance_peer",
+  "front_man": "compliance_auditor",
+  "available": false,
+  "reason": "Static peer bundle; browser-native execution with action bridge."
+}

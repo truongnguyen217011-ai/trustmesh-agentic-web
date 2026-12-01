@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TrustMesh Web Compliance Peer: an independently conforming Open Agentic Website (MVP Profile 0.3) providing browser-local SEO, WCAG 2.1, OpenGraph, and client-side security audits.">
+    <meta property="og:title" content="TrustMesh Web Compliance Peer — Open Agentic Web">
+    <meta property="og:description" content="Independent Open Agentic Peer Site performing SEO, WCAG 2.1, OpenGraph, and Security HTML compliance checks inside the caller's browser.">
+    <meta property="og:type" content="website">
+    <title>TrustMesh Web Compliance Peer · Open Agentic Site</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./peer-site.js"></script>
+  </head>
+  <body>
+    <header class="peer-header">
+      <div class="peer-header-inner">
+        <a class="peer-brand" href="./">
+          <span class="peer-dot" aria-hidden="true"></span>
+          TrustMesh <span>Web Compliance Peer</span>
+        </a>
+        <nav aria-label="Peer navigation">
+          <a href="../">← Back to TrustMesh Ops Desk</a>
+          <a href="./agent-manifest.json">agent-manifest.json</a>
+          <a href="./web_compliance_peer.network.json">network.json</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="peer-main">
+      <section class="peer-hero" aria-labelledby="peer-heading">
+        <p class="peer-eyebrow">Independent Open Agentic Peer Site · MVP Profile 0.3</p>
+        <h1 id="peer-heading">Web Compliance Auditor Peer</h1>
+        <p class="peer-lead">
+          This site publishes its own <code>agent-manifest.json</code>, <code>web_compliance_peer.network.json</code>,
+          and <code>bridge/action-bridge.html</code>. When linked from TrustMesh Ops Desk (or any conforming caller),
+          its agents load and run locally inside the caller's browser — never receiving your API key or private <code>sly_data</code>.
+        </p>
+        <div class="peer-badges">
+          <span class="badge badge-emerald">Network: web_compliance_peer</span>
+          <span class="badge">Front-man: compliance_auditor</span>
+          <span class="badge">peer_policy: closed (leaf peer)</span>
+          <span class="badge">14 Deterministic HTML Checks</span>
+        </div>
+      </section>
+
+      <div class="peer-grid">
+        <section class="card" aria-labelledby="auditor-heading">
+          <h2 id="auditor-heading">Live HTML Compliance Auditor (Zero-Key Workbench)</h2>
+          <p class="muted">Paste any HTML markup below or test this peer's built-in non-conformant sample or this page's own HTML.</p>
+          <div class="btn-row">
+            <button type="button" id="btn-audit-sample" class="btn btn-primary">Audit Sample Non-Conformant HTML</button>
+            <button type="button" id="btn-audit-self" class="btn btn-secondary">Audit This Page's Own HTML (100/100)</button>
+            <button type="button" id="btn-run-custom" class="btn btn-outline">Run Audit on Editor Input</button>
+          </div>
+          <label for="html-input" class="field-label">HTML Source to Audit</label>
+          <textarea id="html-input" rows="10" spellcheck="false" aria-label="HTML Source to Audit"></textarea>
+          <div id="peer-report" class="report-panel" aria-live="polite">
+            <p class="muted">Click any button above to run the 14-point SEO, WCAG 2.1, OpenGraph &amp; Security audit.</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="peer-chat-heading">
+          <h2 id="peer-chat-heading">Peer Agent Runtime (Direct BYOK Chat)</h2>
+          <p id="peer-runtime-status" class="status-line" role="status">Connecting official Cognizant nsDeploy runtime…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings">
+                <summary>AI Model &amp; BYOK Settings</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="peer-footer">
+      TrustMesh Web Compliance Peer · Independent Static Open Agentic Website (MVP Profile 0.3) · Zero Server Uploads
+    </footer>
+  </body>
+</html>

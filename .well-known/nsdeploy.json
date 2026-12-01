@@ -1,0 +1,24 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trustmesh_ops",
+      "front_man": "trustmesh_coordinator",
+      "aliases": [
+        "trustmesh_ops",
+        "trustmesh_coordinator",
+        "trustmesh"
+      ],
+      "url": "trustmesh_ops"
+    }
+  ],
+  "imports": [
+    {
+      "network": "trustmesh_ops",
+      "reference": "web_compliance_peer"
+    }
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
